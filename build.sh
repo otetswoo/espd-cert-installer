@@ -25,7 +25,7 @@ mkdir -p gen classes dex
 
 "$BT/aapt2" link -o base.apk -I "$AJ" --manifest AndroidManifest.xml -A assets --java gen
 javac -source 8 -target 8 -g:none -bootclasspath "$AJ" -d classes \
-    gen/ru/school/espdcert/R.java src/ru/school/espdcert/MainActivity.java
+    gen/ru/school/espdcert/R.java src/ru/school/espdcert/*.java
 "$BT/d8" --lib "$AJ" --min-api 23 --output dex classes/ru/school/espdcert/*.class
 
 cp base.apk unsigned.apk
