@@ -1,0 +1,7 @@
+gen/
+classes/
+dex/
+base.apk
+unsigned.apk
+aligned.apk
+*.keystore
