@@ -1,49 +1,108 @@
-# ЕСПД — доступ в интернет
+<p align="center">
+  <img src="docs/images/icon.svg" width="128" height="128" alt="ESPD — Internet Access">
+</p>
 
-Android-приложение для школьных интерактивных панелей и планшетов, где нет доступа к штатным настройкам Android, а интернет работает через прокси ЕСПД (Единая сеть передачи данных, ПАО «Ростелеком») с подменой TLS-сертификатов.
+<h1 align="center">ESPD — Internet Access</h1>
 
-Приложение универсальное: работает в любом регионе РФ — адрес прокси ЕСПД свой у каждого субъекта (`10.0.<код региона>.52:3128`), корневой сертификат `CA Root Social Objects` — общий для всех.
+<p align="center">
+  <b>One app. Certificate, proxy, internet.</b><br>
+  Android app for school interactive panels and tablets: installs the ESPD root certificate, suggests the regional proxy and checks the connection.
+</p>
 
-## Что умеет
+<p align="center"><b>English</b> · <a href="README.ru.md">Русский</a></p>
 
-**Сертификат**
-- проверяет, установлен ли корневой сертификат ЕСПД (ищет в доверенных CA сертификаты «Social Objects» / «Rostelecom»);
-- кнопкой открывает **штатный системный диалог установки** (CertInstaller) с уже подставленным сертификатом `ESPD Root Rostelecom` (встроен в APK: `assets/ca.root.crt`);
-- **«Установить сертификат из файла…»** — выбрать любой `.crt / .pem / .cer / .der` из памяти и установить (на случай другого УЦ);
-- показывает список найденных доверенных CA ЕСПД и общее число CA.
+<p align="center">
+  <a href="https://github.com/otetswoo/espd-cert-installer/releases/latest"><img src="https://img.shields.io/github/v/release/otetswoo/espd-cert-installer?style=flat-square&label=release" alt="Latest release"></a>
+  <a href="https://github.com/otetswoo/espd-cert-installer/releases"><img src="https://img.shields.io/github/downloads/otetswoo/espd-cert-installer/total?style=flat-square&label=downloads" alt="Downloads"></a>
+  <a href="https://github.com/otetswoo/espd-cert-installer/actions"><img src="https://img.shields.io/badge/CI-not%20configured-555?style=flat-square" alt="CI: not configured"></a>
+</p>
 
-**Прокси**
-- показывает текущий HTTP-прокси из параметров сети (`10.0.50.52:3128` и т. п.);
-- **справочник регионов**: выбор субъекта РФ → адрес `10.0.<код>.52:3128` подставляется в поля (можно ввести вручную);
-- **«Проверить прокси»**: TCP-соединение с прокси, `CONNECT` к `ya.ru:443`, TLS-рукопожатие, разбор цепочки сертификатов (`ya.ru ← Proxy Social Objects ← CA Root Social Objects`), проверка, есть ли корневой CA в доверенных, тестовый HTTP-запрос;
-- **«Проверить всё»**: сертификат + текущий прокси + проверка через прокси одним нажатием;
-- **«Применить прокси (если есть root)»**: для панелей с root/su выполняет `settings put global http_proxy host:port`; если root нет — подсказывает, что вписать в настройках сети вручную;
-- **«Открыть настройки сети / Android»**: открывает настройки KTC-оболочки (`com.ktc.ktcsettings`), а при её отсутствии — системные настройки Android.
+<p align="center">
+  <img src="https://img.shields.io/badge/Android-6.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 6.0+">
+  <img src="https://img.shields.io/badge/API-23--28-555?style=flat-square" alt="API 23–28">
+  <img src="https://img.shields.io/badge/APK-20%20KB-555?style=flat-square" alt="APK about 20 KB">
+</p>
 
-Без root приложение не может само изменить системный прокси — Android это запрещает обычным приложениям; поэтому прокси вписывается в настройках сети (Ethernet/Wi-Fi), а приложение подсказывает адрес и проверяет результат. Установка сертификата тоже требует одного подтверждения в системном диалоге — молча Android CA не ставит.
+## Download
 
-## Установка
+<p align="center">
+  <a href="https://github.com/otetswoo/espd-cert-installer/releases/latest"><img src="https://img.shields.io/badge/Download%20APK-ff9a3c?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"></a>
+</p>
 
-1. Установить APK: `adb install espd-cert-installer.apk` или скопировать файл на панель и открыть.
-2. Запустить приложение **«ЕСПД — доступ в интернет»**.
-3. Убедиться, что сертификат ЕСПД установлен (если нет — нажать «Установить сертификат ЕСПД» и OK в системном окне).
-4. Выбрать регион (или ввести адрес прокси вручную), проверить прокси, при необходимости прописать прокси в настройках сети и нажать «Проверить всё».
+The latest release is [v2.0](https://github.com/otetswoo/espd-cert-installer/releases/tag/v2.0).
 
-## Сборка
+- [espd-cert-installer.apk](https://github.com/otetswoo/espd-cert-installer/releases/download/v2.0/espd-cert-installer.apk)
+- [SHA256](https://github.com/otetswoo/espd-cert-installer/releases/tag/v2.0): `c84112dd694c1ed2123de26d2d7f076079c4d8d21903f7b709c799c696a2f556`
 
-Нужны Android build-tools (`aapt2`, `d8`, `zipalign`, `apksigner`), `android.jar` платформы API 28 и JDK.
+Install over ADB:
 
-```bash
+```sh
+adb install -r espd-cert-installer.apk
+```
+
+Or copy the APK to the panel and open it. Then launch **ESPD — Internet Access**:
+
+1. Make sure the ESPD certificate is installed. If it is not, press **Install ESPD certificate** and confirm in the system dialog.
+2. Pick a region (or type the proxy address manually), check the proxy and, if needed, enter it in the network settings.
+3. Press **Check everything**.
+
+Root and ADB are not required to install the certificate: Android always shows its own confirmation dialog, so two taps on screen are enough.
+
+## What it can do
+
+**🔐 Certificate**
+- Checks whether the ESPD root CA is installed by looking for “Social Objects” / “Rostelecom” among trusted CAs, not by a hard-coded hash.
+- One button opens the standard Android CA install dialog with the built-in certificate (`ESPD Root Rostelecom`, `assets/ca.root.crt`).
+- **Install certificate from file…** — pick any `.crt / .pem / .cer / .der` (PEM or DER) and install it the same way.
+- Shows the found ESPD certificates and the total number of trusted CAs.
+
+**🌐 Proxy**
+- Shows the current HTTP proxy of the network (`10.0.50.52:3128`, etc.).
+- Region reference: 85 subjects of the Russian Federation; choosing a region fills in `10.0.<code>.52:3128`; the region is detected automatically from the current proxy.
+- Manual address and port input.
+
+**🩺 Diagnostics**
+- **Check proxy**: TCP connect to the proxy → `CONNECT ya.ru:443` → TLS handshake → chain analysis (`ya.ru ← Proxy Social Objects ← CA Root Social Objects`) → checks whether the root CA is in trusted anchors → test HTTP request and response line.
+- **Check everything**: certificate + network proxy + connection check in one tap.
+- Shows why a check failed in plain text instead of a generic error.
+
+**⚙️ Setup helpers**
+- **Apply proxy (if root)** — runs `settings put global http_proxy host:port` through `su` on rooted panels; otherwise tells which value to enter manually.
+- **Open network / Android settings** — opens the KTC panel shell settings (`com.ktc.ktcsettings`), or Android Settings as a fallback.
+
+**💻 Platform**
+- Android 6.0+ (API 23), targetSdk 28, built for interactive panels (tested on NextPanel / Nextouch, Android 9).
+- No third-party libraries and no root required.
+- Without root an app cannot change the system proxy — Android forbids that; the proxy is entered in the network settings (Ethernet/Wi-Fi), while the app suggests the address and verifies the result.
+- Regional proxy addresses are reference data (`10.0.<code>.52:3128`); confirm the current settings with Rostelecom (8-800-301-32-31, espd_ce@rt.ru).
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/images/main.png" width="440" alt="ESPD — Internet Access: certificate status, region selection and proxy fields">
+  <img src="docs/images/check.png" width="440" alt="ESPD — Internet Access: check result with the TLS chain, trusted CA and HTTP 200">
+</p>
+
+## Building
+
+Requirements: Android build-tools (`aapt2`, `d8`, `zipalign`, `apksigner`), `android.jar` of API 28 and a JDK.
+
+```sh
 BT=/path/to/build-tools/android-14 \
 AJ=/path/to/platforms/android-9/android.jar \
 ./build.sh
 ```
 
-Скрипт соберёт и подпишет `espd-cert-installer.apk`. Keystore и его пароль задаются переменными `KS`, `KS_PASS`, `KS_ALIAS` (по умолчанию `espd.keystore`, `android`, `espd`).
+The script compiles, packages and signs `espd-cert-installer.apk`. The keystore and its password are set by `KS`, `KS_PASS`, `KS_ALIAS` (defaults: `espd.keystore`, `android`, `espd`). For an update that installs over a previous release, keep the same signing key.
 
-## Ограничения
+## Documentation
 
-- Устанавливается корневой сертификат ЕСПД (Ростелеком). Для другого УЦ используйте установку из файла.
-- Адреса прокси по регионам — справочные (`10.0.<код>.52:3128`); актуальные настройки уточняйте у Ростелекома (8-800-301-32-31, espd_ce@rt.ru).
-- Минимальная версия Android — 6.0 (API 23), проверено на Android 9 (NextPanel / Nextouch).
-- Приложение не отправляет данные, не запрашивает root; для проверки прокси используется тестовый запрос к `ya.ru`.
+- [README in Russian](README.ru.md)
+- [Releases](https://github.com/otetswoo/espd-cert-installer/releases) — APK and SHA-256 checksum
+- Sources: `src/ru/school/espdcert/` — `MainActivity.java`, `NetCheck.java`, `Regions.java`, `AcceptAllTrustManager.java`; certificate: `assets/ca.root.crt`
+
+## Contributing & thanks
+
+Bugs and ideas: [issues](https://github.com/otetswoo/espd-cert-installer/issues). Author and maintainer: Vladimir Kalyuzhin ([otetswoo](https://github.com/otetswoo)).
+
+The certificate belongs to PJSC Rostelecom and is included for installing ESPD access on devices that need it.
