@@ -20,7 +20,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Android-6.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 6.0+">
   <img src="https://img.shields.io/badge/API-23--28-555?style=flat-square" alt="API 23–28">
-  <img src="https://img.shields.io/badge/APK-20%20KB-555?style=flat-square" alt="APK about 20 KB">
+  <img src="https://img.shields.io/badge/APK-32%20KB-555?style=flat-square" alt="APK about 32 KB">
 </p>
 
 ## Download
@@ -29,10 +29,13 @@
   <a href="https://github.com/otetswoo/espd-cert-installer/releases/latest"><img src="https://img.shields.io/badge/Download%20APK-ff9a3c?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"></a>
 </p>
 
-The latest release is [v2.0](https://github.com/otetswoo/espd-cert-installer/releases/tag/v2.0).
+The latest release is [v2.1](https://github.com/otetswoo/espd-cert-installer/releases/tag/v2.1). It brings a refreshed interface, a developer menu (Developer options, ADB over USB and network) and an About dialog with a GitHub link.
 
-- [espd-cert-installer.apk](https://github.com/otetswoo/espd-cert-installer/releases/download/v2.0/espd-cert-installer.apk)
-- [SHA256](https://github.com/otetswoo/espd-cert-installer/releases/tag/v2.0): `c84112dd694c1ed2123de26d2d7f076079c4d8d21903f7b709c799c696a2f556`
+- [espd-cert-installer.apk](https://github.com/otetswoo/espd-cert-installer/releases/download/v2.1/espd-cert-installer.apk)
+- [SHA256](https://github.com/otetswoo/espd-cert-installer/releases/tag/v2.1): `32b9c476b6a46e0c407180c384fe268dd1aa814cad72c2bd27acacea811c1426`
+
+> [!NOTE]
+> v2.1 is signed with a new key. If v2.0 is installed, uninstall it before installing v2.1.
 
 Install over ADB:
 
@@ -70,6 +73,14 @@ Root and ADB are not required to install the certificate: Android always shows i
 - **Apply proxy (if root)** — runs `settings put global http_proxy host:port` through `su` on rooted panels; otherwise tells which value to enter manually.
 - **Open network / Android settings** — opens the KTC panel shell settings (`com.ktc.ktcsettings`), or Android Settings as a fallback.
 
+**🧰 Developer menu**
+- The **Menu ⋮** button at the top opens a panel with statuses and controls for Developer options, ADB over USB and ADB over network.
+- With `WRITE_SECURE_SETTINGS` granted (`adb shell pm grant ru.school.espdcert android.permission.WRITE_SECURE_SETTINGS`), the switches change system settings directly from the app; without it, the matching Android settings screens open. The grant command can be copied from the panel.
+- For ADB over network the device IP and a ready-to-copy `adb connect ...` command are shown.
+
+**ℹ️ About**
+- The **About** menu contains a small GitHub project link and a copy button for the link (handy for Obtanium).
+
 **💻 Platform**
 - Android 6.0+ (API 23), targetSdk 28, built for interactive panels (tested on NextPanel / Nextouch, Android 9).
 - No third-party libraries and no root required.
@@ -93,13 +104,13 @@ AJ=/path/to/platforms/android-9/android.jar \
 ./build.sh
 ```
 
-The script compiles, packages and signs `espd-cert-installer.apk`. The keystore and its password are set by `KS`, `KS_PASS`, `KS_ALIAS` (defaults: `espd.keystore`, `android`, `espd`). For an update that installs over a previous release, keep the same signing key.
+The script compiles, packages and signs `espd-cert-installer.apk`. The keystore and its password are set by `KS`, `KS_PASS`, `KS_ALIAS` (defaults: `espd.keystore`, `android`, `espd`). For an update that installs over a previous release, keep the same signing key. On JDK 21+ the script passes `-parameters` to `javac`; without it `d8` fails on synthetic constructors of anonymous classes.
 
 ## Documentation
 
 - [README in Russian](README.ru.md)
 - [Releases](https://github.com/otetswoo/espd-cert-installer/releases) — APK and SHA-256 checksum
-- Sources: `src/ru/school/espdcert/` — `MainActivity.java`, `NetCheck.java`, `Regions.java`, `AcceptAllTrustManager.java`; certificate: `assets/ca.root.crt`
+- Sources: `src/ru/school/espdcert/` — `MainActivity.java`, `Ui.java`, `DevTools.java`, `NetCheck.java`, `Regions.java`, `AcceptAllTrustManager.java`; certificate: `assets/ca.root.crt`
 
 ## Contributing & thanks
 

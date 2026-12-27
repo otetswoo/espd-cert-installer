@@ -24,7 +24,9 @@ rm -rf gen classes dex base.apk unsigned.apk aligned.apk espd-cert-installer.apk
 mkdir -p gen classes dex
 
 "$BT/aapt2" link -o base.apk -I "$AJ" --manifest AndroidManifest.xml -A assets --java gen
-javac -source 8 -target 8 -g:none -bootclasspath "$AJ" -d classes \
+# -parameters обязателен: иначе javac 21 пишет в синтетические конструкторы
+# анонимных классов MethodParameters без имени, и d8 падает с NPE.
+javac -source 8 -target 8 -parameters -g:none -bootclasspath "$AJ" -d classes \
     gen/ru/school/espdcert/R.java src/ru/school/espdcert/*.java
 "$BT/d8" --lib "$AJ" --min-api 23 --output dex classes/ru/school/espdcert/*.class
 

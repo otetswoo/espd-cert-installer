@@ -20,7 +20,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Android-6.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 6.0+">
   <img src="https://img.shields.io/badge/API-23--28-555?style=flat-square" alt="API 23–28">
-  <img src="https://img.shields.io/badge/APK-20%20KB-555?style=flat-square" alt="APK около 20 КБ">
+  <img src="https://img.shields.io/badge/APK-32%20KB-555?style=flat-square" alt="APK около 32 КБ">
 </p>
 
 ## Загрузка
@@ -29,10 +29,13 @@
   <a href="https://github.com/otetswoo/espd-cert-installer/releases/latest"><img src="https://img.shields.io/badge/Скачать%20APK-ff9a3c?style=for-the-badge&logo=android&logoColor=white" alt="Скачать APK"></a>
 </p>
 
-Последний релиз — [v2.0](https://github.com/otetswoo/espd-cert-installer/releases/tag/v2.0).
+Последний релиз — [v2.1](https://github.com/otetswoo/espd-cert-installer/releases/tag/v2.1). В нём обновлённый интерфейс, меню разработчика (режим разработчика, ADB по USB и по сети) и раздел «О программе» со ссылкой на GitHub.
 
-- [espd-cert-installer.apk](https://github.com/otetswoo/espd-cert-installer/releases/download/v2.0/espd-cert-installer.apk)
-- [SHA256](https://github.com/otetswoo/espd-cert-installer/releases/tag/v2.0): `c84112dd694c1ed2123de26d2d7f076079c4d8d21903f7b709c799c696a2f556`
+- [espd-cert-installer.apk](https://github.com/otetswoo/espd-cert-installer/releases/download/v2.1/espd-cert-installer.apk)
+- [SHA256](https://github.com/otetswoo/espd-cert-installer/releases/tag/v2.1): `32b9c476b6a46e0c407180c384fe268dd1aa814cad72c2bd27acacea811c1426`
+
+> [!NOTE]
+> v2.1 подписана новым ключом. Если установлена v2.0, перед установкой v2.1 удалите старую версию.
 
 Установка через ADB:
 
@@ -70,6 +73,14 @@ Root и ADB для установки сертификата не нужны: An
 - **«Применить прокси (если есть root)»** — на панелях с root/su выполняет `settings put global http_proxy host:port`; если root нет — подсказывает, какое значение вписать вручную.
 - **«Открыть настройки сети / Android»** — открывает настройки KTC-оболочки (`com.ktc.ktcsettings`), а при её отсутствии — системные настройки Android.
 
+**🧰 Меню разработчика**
+- Кнопка «Меню ⋮» вверху экрана открывает панель со статусами и управлением: режим разработчика, ADB по USB, ADB по сети.
+- Если приложению выдано `WRITE_SECURE_SETTINGS` (`adb shell pm grant ru.school.espdcert android.permission.WRITE_SECURE_SETTINGS`), переключатели меняют системные настройки прямо из приложения; без разрешения открываются соответствующие экраны настроек Android. Команда для выдачи разрешения копируется из панели.
+- Для ADB по сети показывается IP-адрес устройства и готовая команда `adb connect ...` с кнопкой копирования.
+
+**ℹ️ О программе**
+- В меню «О программе» — мелкая ссылка на GitHub-страницу проекта и кнопка копирования ссылки (удобно для Obtanium).
+
 **💻 Платформа**
 - Android 6.0+ (API 23), targetSdk 28, рассчитано на интерактивные панели (проверено на NextPanel / Nextouch, Android 9).
 - Без сторонних библиотек; root не требуется.
@@ -93,13 +104,13 @@ AJ=/path/to/platforms/android-9/android.jar \
 ./build.sh
 ```
 
-Скрипт собирает, упаковывает и подписывает `espd-cert-installer.apk`. Keystore и его пароль задаются переменными `KS`, `KS_PASS`, `KS_ALIAS` (по умолчанию `espd.keystore`, `android`, `espd`). Для обновления поверх предыдущего выпуска используйте тот же ключ подписи.
+Скрипт собирает, упаковывает и подписывает `espd-cert-installer.apk`. Keystore и его пароль задаются переменными `KS`, `KS_PASS`, `KS_ALIAS` (по умолчанию `espd.keystore`, `android`, `espd`). Для обновления поверх предыдущего выпуска используйте тот же ключ подписи. На JDK 21+ скрипт передаёт `javac` флаг `-parameters`, иначе `d8` падает на синтетических конструкторах анонимных классов.
 
 ## Документация
 
 - [README на английском](README.md)
 - [Релизы](https://github.com/otetswoo/espd-cert-installer/releases) — APK и контрольная сумма SHA-256
-- Исходники: `src/ru/school/espdcert/` — `MainActivity.java`, `NetCheck.java`, `Regions.java`, `AcceptAllTrustManager.java`; сертификат: `assets/ca.root.crt`
+- Исходники: `src/ru/school/espdcert/` — `MainActivity.java`, `Ui.java`, `DevTools.java`, `NetCheck.java`, `Regions.java`, `AcceptAllTrustManager.java`; сертификат: `assets/ca.root.crt`
 
 ## Участие и благодарности
 
